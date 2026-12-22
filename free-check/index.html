@@ -22,7 +22,7 @@ h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.14;margin:0;text-wrap:balan
 header{background:#001B3D}header .w{display:flex;justify-content:space-between;align-items:center;height:76px}header img{height:54px;width:auto;display:block}header a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .top{background:var(--navy);color:#fff;padding:44px 0 60px}.top .w{display:grid;grid-template-columns:1fr 1.02fr;gap:36px 56px;align-items:start}.top p{color:#DCE7F4;margin-top:16px;font-size:19px;max-width:46ch}
 .top ul{margin:24px 0 0;padding:0;list-style:none}.top li{padding:12px 0;border-top:1px solid rgba(255,255,255,.2)}
-form.f{background:#fff;color:var(--ink);border-radius:14px;padding:26px 22px;display:grid;gap:15px}label{display:grid;gap:6px;font-weight:600}label small{font-weight:400;color:var(--soft);font-size:15px}
+.smp{margin:28px 0 0;border-left:4px solid var(--gold);background:rgba(255,255,255,.07);border-radius:0 10px 10px 0;padding:16px 18px}.smp figcaption{font-size:15px;font-weight:600;color:var(--gold)}.top .smp p{margin-top:8px;font-size:17px;color:#fff}form.f{background:#fff;color:var(--ink);border-radius:14px;padding:26px 22px;display:grid;gap:15px}label{display:grid;gap:6px;font-weight:600}label small{font-weight:400;color:var(--soft);font-size:15px}
 input,select{width:100%;height:54px;border:1.5px solid #8FA3BC;border-radius:8px;padding:0 14px;font:500 17px Inter,sans-serif;color:var(--ink);background:#fff}
 button{min-height:58px;border:0;border-radius:8px;background:var(--gold);color:#1b1302;font:700 19px Inter,sans-serif;cursor:pointer}button[disabled]{opacity:.65}.hp{position:absolute;left:-9999px}
 .top form p{color:var(--ink);font-size:17px;margin-top:0}.top form p.fine{font-size:15px;color:var(--soft)}.fine a{color:inherit}.bad{display:none}.top form p.bad{color:#9A2B12;font-weight:600}[data-state=bad] .bad{display:block}.ok,[data-state=ok] .ask{display:none}[data-state=ok] .ok{display:block}.ask{display:grid;gap:15px}.top form .ok p{margin-top:10px}.ok:focus{outline:0}
@@ -36,7 +36,7 @@ footer{background:#001B3D;color:#C9D7E8;padding:26px 0 96px;font-size:16px}foote
 <body>
 <header><div class="w"><a href="/" aria-label="Brunswick County Index home"><img src="/media/bci-logo-on-dark.png" alt="Brunswick County Index" width="513" height="197"></a><a href="/">Go to the site</a></div></header>
 <main>
-<section class="top"><div class="w"><div><h1>Does AI know your business?</h1><p>People now ask ChatGPT and Google who to call. I'll ask about your kind of work near you, then email you what comes up.</p><ul><li>The searches your customers might use</li><li>Who comes up, and whether you do</li><li>What I'd fix first</li></ul><p>It's free. It's by email. There's no phone call.</p></div>
+<section class="top"><div class="w"><div><h1>Does AI know your business?</h1><p>I'm Harmony. I grew up here, and I run this guide. I'll ask ChatGPT and Google who does your kind of work near you, then email you what comes up within one business day.</p><ul><li>The searches your customers might use</li><li>Who comes up, and whether you do</li><li>What I'd fix first</li></ul><p>It's free. It's by email. There's no phone call.</p><figure class="smp"><figcaption>Sample. Not a real business.</figcaption><p><b>I asked:</b> Who fixes water heaters in Calabash?</p><p><b>What came up:</b> three other plumbers. Not you.</p><p><b>Fix first:</b> your phone number is different in two places.</p></figure></div>
 <form class="f" id="check" aria-label="Free AI Visibility Check"><div class="ask"><h2>Get my free check</h2>
 <label>Your first name<input name="first_name" required autocomplete="given-name"></label>
 <label>Business name<input name="organization" required autocomplete="organization"></label>
@@ -48,14 +48,14 @@ footer{background:#001B3D;color:#C9D7E8;padding:26px 0 96px;font-size:16px}foote
 <label class="hp" aria-hidden="true">Leave this empty<input name="botcheck" tabindex="-1" autocomplete="off"></label>
 <button type="submit">Check my business</button><p class="bad" role="alert">That didn't send. Please try again, or call (910) 294-5771.</p>
 <p class="fine">I use this to do your check and follow up by email about it. You can opt out any time. <a href="/privacy">Privacy</a>. I can't promise you a spot in an AI answer, and nobody honest can.</p></div>
-<div class="ok" role="status"><h2>You're on my list</h2><p>I'll run the searches and email you what I find. Nothing else for you to do.</p><p>Harmony</p></div></form></div></section>
-<section class="next"><div class="w"><h2>If something's missing, I can fix it</h2><p class="lead">I'm Harmony. I run this guide, and I set up AI for local businesses in Brunswick and Horry.</p>
+<div class="ok" role="status"><h2>You're on my list</h2><p>I'll run the searches and email you within one business day. Nothing else for you to do.</p><p>Harmony</p></div></form></div></section>
+<section class="next"><div class="w"><h2>If something's missing, I can fix it</h2><p class="lead">Your check comes with what I'd fix first. You can do it yourself, or I can do the setup for $149, one time. If you want more help after that, here's what I do.</p>
 <div class="rows"><a href="https://harmonyaiconsulting.com/services/get-found.html?utm_source=bci&amp;utm_medium=free-check"><b>People can't find you</b><span>I get your business showing up clearly where people and AI look.</span><i>See Get Found</i></a>
 <a href="https://harmonyaiconsulting.com/ai-phone-agent/?utm_source=bci&amp;utm_medium=free-check"><b>You miss calls</b><span>An AI phone agent answers when you can't.</span><i>See how it works</i></a>
 <a href="https://harmonyaiconsulting.com/packages/?utm_source=bci&amp;utm_medium=free-check"><b>You want it all handled</b><span>Phone, chat, booking and follow-up, set up for you.</span><i>See the packages</i></a></div></div></section>
 </main>
 <footer><div class="w">Brunswick County Index is part of <a href="https://harmonyaiconsulting.com/?utm_source=bci&amp;utm_medium=free-check">Harmony AI</a>. Call or text (910) 294-5771.</div></footer>
-<script src="/bx-check.js?v=08bdff01"></script>
+<script src="/bx-check.js?v=bf3d3747"></script>
 <script>document.getElementById('check').addEventListener('submit',function(e){e.preventDefault();bxCheck(this)})</script>
 </body>
 </html>
