@@ -44,6 +44,8 @@
     ".hc-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}",
     ".hc-face.hc-ready img{opacity:1}",
     ".hc-btn:hover{transform:translateY(-2px)}",
+    ".consent-open .hc-btn{display:none}",
+    "@media (min-width:768px){.hc-btn{transition:gap .35s,padding .35s,transform .2s}.hc-btn .hc-t{max-width:320px;overflow:hidden;white-space:nowrap;transition:max-width .4s,opacity .25s}.hc-btn.hc-mini:not(:hover):not(:focus-visible){gap:0;padding:7px}.hc-btn.hc-mini:not(:hover):not(:focus-visible) .hc-t{max-width:0;opacity:0}}",
     ".hc-btn.hc-open{display:none}",
     ".hc-t-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
     (MOBILE === "hide" ? "@media (max-width:767.98px){.hc-btn{display:none}}" : ""),
@@ -96,6 +98,7 @@
     '<form class="hc-form"><label class="hc-sr" style="position:absolute;left:-9999px" for="hc-in">Your message</label>' +
     '<textarea id="hc-in" rows="1" maxlength="1000" placeholder="Type your question"></textarea>' +
     '<button type="submit">Send</button></form>';
+  setTimeout(function () { btn.classList.add("hc-mini"); }, 6000);
   document.body.appendChild(btn); document.body.appendChild(panel);
   var log = panel.querySelector(".hc-log"), form = panel.querySelector("form"), input = panel.querySelector("textarea");
 
