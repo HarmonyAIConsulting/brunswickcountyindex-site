@@ -1,5 +1,5 @@
 (function(){
-var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hov=matchMedia('(hover:hover)').matches,small=matchMedia('(max-width:700px)').matches,timer,raf,seen=[],pics;
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hov=matchMedia('(hover:hover)').matches,small=matchMedia('(max-width:700px)').matches,timer,raf,pics;
 var P=[['Ocean Isle Beach?','oib'],['Southport?','southport'],['Holden Beach?','holden'],['Bald Head Island?','baldhead'],['Brunswick County?','']];
 function src(k){return k?'/media/home/town-'+k+(small?'-phone':'-wide')+'.webp':'/media/home/hero-'+(small?'phone':'wide')+'.webp'}
 function hero(r){
@@ -21,24 +21,21 @@ function hero(r){
  size();addEventListener('resize',function(){if(h.clientWidth!==W)size()});
  (function draw(t){raf=requestAnimationFrame(draw);if(!vis||document.hidden||!t)return;x.clearRect(0,0,W,H);for(var k=0;k<G.length;k++){var g=G[k],a=Math.pow(Math.max(0,Math.sin(t/900*g[4]+g[3])),3)*.85;g[1]-=g[5]*.4;g[0]+=g[5]*.3;if(g[1]<H*.12){g[1]=H*.9;g[0]=Math.random()*W}x.fillStyle='rgba(255,226,150,'+a+')';x.beginPath();x.arc(g[0],g[1],g[2],0,6.3);x.fill()}})();
 }
-var tick=0,mx=0,my=0;
-if(hov&&!calm)addEventListener('pointermove',function(e){if(scrollY>innerHeight)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;onscroll()},{passive:true});
-function onscroll(){if(tick||calm)return;tick=1;requestAnimationFrame(function(){tick=0;var y=scrollY,v=innerHeight;
- if(pics&&pics.isConnected&&y<v*1.2){var H=pics.parentNode;pics.style.transform='translate3d('+(mx*-14)+'px,'+(y*.28+my*-9)+'px,0) scale('+(1+y/v*.08)+')';H.querySelector('.bx-glints').style.transform='translate3d('+(mx*-34)+'px,'+(y*.12+my*-20)+'px,0)';var t=H.querySelector('.bx-w');t.style.transform='translate3d('+(mx*5)+'px,'+(y*-.05)+'px,0)'}
- seen.forEach(function(e){var b=e.getBoundingClientRect();if(b.bottom>0&&b.top<v)e.style.setProperty('--p',(((b.top+b.height/2)/v-.5)*-14).toFixed(2))})})}
-addEventListener('scroll',onscroll,{passive:true});
+// photo depth: scrolling is done by the browser itself (see fx.css), the mouse only adds a small lean on computers
+var tick=0;
+if(hov&&!calm)addEventListener('pointermove',function(e){if(tick||scrollY>innerHeight)return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;tick=1;requestAnimationFrame(function(){tick=0;if(!pics||!pics.isConnected)return;pics.style.transform='translate3d('+x*-14+'px,'+y*-9+'px,0)';pics.parentNode.querySelector('.bx-glints').style.transform='translate3d('+x*-34+'px,'+y*-20+'px,0)'})},{passive:true});
 function rise(r){
  if(calm||!('IntersectionObserver'in window))return;document.documentElement.classList.add('fx');
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('up');io.unobserve(e.target)}})},{rootMargin:'0px 0px -7% 0px'});
- [].forEach.call(r.querySelectorAll('.bx-pick h2,.bx-tiles>a,.bx-more,.bx-radar .bx-w>div,.bx-towns h2,.bx-groups>div,.bx-biz h2,.bx-feat>a,.bx-rows>li,.bx-join h2,.bx-plan,.bx-use li'),function(e){
+ [].forEach.call(r.querySelectorAll('.bx-pick h2,.bx-tiles>a,.bx-more,.bx-radar .bx-w>div,.bx-towns h2,.bx-groups>div,.bx-biz h2,.bx-feat>a,.bx-rows>li,.bx-ai-top>*,.bx-swap>h3,.bx-swap li,.bx-join h2,.bx-plan,.bx-use li'),function(e){
   var s=e.parentNode.children,n=[].indexOf.call(s,e);e.style.setProperty('--d',small?n%2:n%4);e.setAttribute('data-rise','');io.observe(e)});
 }
-function tilt(r){[].forEach.call(r.querySelectorAll('.bx-tiles>a'),function(a){seen.push(a);if(!hov||calm)return;
+function tilt(r){[].forEach.call(r.querySelectorAll('.bx-tiles>a'),function(a){if(!hov||calm)return;
  a.addEventListener('pointermove',function(e){var b=a.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;a.style.setProperty('--mx',x*100+'%');a.style.setProperty('--my',y*100+'%');a.style.setProperty('--rx',((x-.5)*9).toFixed(2));a.style.setProperty('--ry',((.5-y)*9).toFixed(2))});
  a.addEventListener('pointerleave',function(){a.style.setProperty('--rx',0);a.style.setProperty('--ry',0)})})}
 function init(){[].forEach.call(document.querySelectorAll('[data-bx]'),function(r){
- if(r.dataset.ready)return;r.dataset.ready='1';seen=seen.filter(function(e){return e.isConnected});
- if(r.querySelector('.bx-hero'))hero(r);tilt(r);rise(r);onscroll();
+ if(r.dataset.ready)return;r.dataset.ready='1';
+ if(r.querySelector('.bx-hero'))hero(r);tilt(r);rise(r);
  var s=r.querySelector('[data-street]');
  if(s&&!calm&&'IntersectionObserver'in window){s.classList.add('wait');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){s.classList.remove('wait');o.disconnect()}},{threshold:.4}).observe(s)}
 })}
