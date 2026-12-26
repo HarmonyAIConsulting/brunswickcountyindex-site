@@ -14,3 +14,10 @@ window.bxCheck=function(form,known){
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(!j||j.success!==true)throw 0;form.setAttribute('data-state','ok');var o=form.querySelector('.ok');if(o){o.setAttribute('tabindex','-1');o.focus()}}).catch(function(){form.setAttribute('data-state','bad')}).then(function(){b.disabled=false});
 };
 })();
+/* Visitor counter: Cloudflare Web Analytics. Free, no cookies. Off for anyone who pressed Decline. */
+(function(){
+  var T='c3a1083955e34df384c0038bf53fbb1e';if(!T)return;
+  try{if(localStorage.getItem('bci_analytics_consent')==='denied')return}catch(e){}
+  var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon',JSON.stringify({token:T}));document.head.appendChild(s);
+})();
