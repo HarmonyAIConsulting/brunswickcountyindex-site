@@ -34,8 +34,8 @@ function tilt(r){[].forEach.call(r.querySelectorAll('.bx-tiles>a'),function(a){i
  a.addEventListener('pointermove',function(e){var b=a.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;a.style.setProperty('--mx',x*100+'%');a.style.setProperty('--my',y*100+'%');a.style.setProperty('--rx',((x-.5)*9).toFixed(2));a.style.setProperty('--ry',((.5-y)*9).toFixed(2))});
  a.addEventListener('pointerleave',function(){a.style.setProperty('--rx',0);a.style.setProperty('--ry',0)})})}
 // "See your business here": builds the sample listing in the browser. Nothing is saved or sent.
-function see(r){var S=r.querySelector('[data-see]');if(!S)return;var f=S.querySelector('form'),c=S.querySelector('[data-card]'),go=S.querySelector('[data-go]'),plan='featured';
- var L={free:['/add-your-business?plan=free','List it free'],enhanced:['https://buy.stripe.com/eVqbIT9qndEXfmK1ZoeIw27','Get Enhanced'],featured:['https://buy.stripe.com/8x2eV5byv9oHeiGfQeeIw29','Get Featured']};
+function see(r){var S=r.querySelector('[data-see]');if(!S)return;var f=S.querySelector('form'),c=S.querySelector('[data-card]'),go=S.querySelector('[data-go]'),plan='free';
+ var L={free:['/add-your-business?plan=free','List it free']};
  function q(k){return S.querySelector('['+k+']')}
  function draw(){var n=f.n.value.trim()||'Your business',t=f.t.value.trim()||'Plumber',w=f.w.value;
   c.dataset.plan=plan;q('data-name').textContent=n;q('data-line').textContent=t+', '+w;q('data-q').textContent=t+' in '+w;q('data-logo').textContent=(n.match(/[A-Za-z0-9]+/g)||['Y']).slice(0,2).map(function(x){return x[0]}).join('').toUpperCase();
@@ -43,7 +43,7 @@ function see(r){var S=r.querySelector('[data-see]');if(!S)return;var f=S.querySe
   go.href=L[plan][0];go.textContent=L[plan][1];[].forEach.call(S.querySelectorAll('[data-plan][aria-pressed]'),function(b){b.setAttribute('aria-pressed',b.dataset.plan===plan)});
   var a=[['name',n],['type',t],['town',w+', NC'],['phone','your number'],['website','your site'],['hours','your hours']];if(plan!=='free')a.push(['services','your full list'],['photos','up to 8'],['faq','questions people ask']);
   var p=q('data-ai');p.textContent='';a.forEach(function(x){p.appendChild(document.createTextNode(x[0]+': '));var m=document.createElement('mark');m.textContent=x[1];p.appendChild(m);p.appendChild(document.createTextNode('\n'))})}
- f.addEventListener('input',draw);f.addEventListener('submit',function(e){e.preventDefault()});S.addEventListener('click',function(e){var b=e.target.closest('button[data-plan]');if(b){plan=b.dataset.plan;draw()}});draw()}
+ f.addEventListener('input',draw);f.addEventListener('submit',function(e){e.preventDefault()});S.addEventListener('click',function(e){var b=e.target.closest('button[data-plan]');if(b){plan=L[b.dataset.plan]?b.dataset.plan:'free';draw()}});draw()}
 function init(){[].forEach.call(document.querySelectorAll('[data-bx]'),function(r){
  if(r.dataset.ready)return;r.dataset.ready='1';
  if(r.querySelector('.bx-hero'))hero(r);tilt(r);see(r);rise(r);

@@ -19,7 +19,7 @@
   var FALLBACK = "Sorry, chat isn't working right now. Call or text (910) 294-5771.";
   var TITLE = "Chat with Hali, the Harmony AI receptionist";
   var GREETING = SITE === "index"
-    ? "Hi, I'm Hali, the Harmony AI receptionist. I answer questions about listing or advertising a business on Brunswick County Index: Free, Enhanced and Featured listings, and Brunswick Permit Radar. For places to eat, stay or visit, use Ask Brunswick AI on this site."
+    ? "Hi, I'm Hali, the Harmony AI receptionist. I answer questions about listing or advertising a business on Brunswick County Index: Free, Enhanced and Featured listings. For places to eat, stay or visit, use Ask Brunswick AI on this site."
     : "Hi, I'm Hali, the Harmony AI receptionist. Ask me about Harmony AI's services and prices, or leave a message and Harmony AI will get back to you.";
   var sid;
   try { sid = sessionStorage.getItem("hali-chat-id"); } catch (e) {}

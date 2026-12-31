@@ -1,0 +1,32 @@
+{
+ "id": "/visit/southport/",
+ "name": "Southport Visitor Guide",
+ "short_name": "Southport",
+ "description": "Places near Southport, NC.",
+ "lang": "en-US",
+ "start_url": "/visit/southport/?utm_source=homescreen",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0B1D3A",
+ "theme_color": "#001B3D",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

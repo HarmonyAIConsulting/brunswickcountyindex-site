@@ -48,6 +48,7 @@ PO Box 6206, Ocean Isle Beach, NC 28469<br>
   <li>Paid listings are labeled (for example, "Featured" or "Sponsored"). A paid listing does not mean we endorse the business.</li>
   <li>Listing owners are responsible for keeping their details accurate.</li>
 </ul>`},{title:"9. Brunswick Permit Radar",html:`<ul>
+  <li>New enrollment in Brunswick Permit Radar is paused right now.</li>
   <li>Radar reports are based on public permit records. We do not guarantee the records are complete or accurate, or that any lead becomes a job.</li>
   <li>You agree to contact homeowners lawfully and respectfully.</li>
 </ul>`},{title:"10. Text messaging terms",html:`<p><b>Program:</b> Harmony AI / Brunswick County Index text messages.</p>
